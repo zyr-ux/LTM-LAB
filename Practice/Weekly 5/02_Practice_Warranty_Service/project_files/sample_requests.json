@@ -1,0 +1,114 @@
+[
+  {
+    "request_id": "W-201",
+    "repair_cost": 42000,
+    "warranty_active": true,
+    "days_since_failure": 5,
+    "product_type": "laptop",
+    "evidence": [
+      "id",
+      "service_form",
+      "technician_report"
+    ],
+    "evidence_batches": [],
+    "retries": 0,
+    "tamper_flag": false,
+    "service_limit": 50000,
+    "service_fee": 750
+  },
+  {
+    "request_id": "W-202",
+    "repair_cost": 65000,
+    "warranty_active": true,
+    "days_since_failure": 6,
+    "product_type": "laptop",
+    "evidence": [
+      "id"
+    ],
+    "evidence_batches": [
+      [
+        "service_form",
+        "technician_report"
+      ],
+      [
+        "inspection_report"
+      ]
+    ],
+    "retries": 0,
+    "tamper_flag": false,
+    "service_limit": 50000,
+    "service_fee": 750
+  },
+  {
+    "request_id": "W-203",
+    "repair_cost": 32000,
+    "warranty_active": true,
+    "days_since_failure": 7,
+    "product_type": "laptop",
+    "evidence": [
+      "id"
+    ],
+    "evidence_batches": [
+      [
+        "id"
+      ],
+      []
+    ],
+    "retries": 0,
+    "tamper_flag": false,
+    "service_limit": 50000,
+    "service_fee": 750
+  },
+  {
+    "request_id": "W-204",
+    "repair_cost": 20000,
+    "warranty_active": false,
+    "days_since_failure": 8,
+    "product_type": "laptop",
+    "evidence": [
+      "id",
+      "service_form",
+      "technician_report"
+    ],
+    "evidence_batches": [],
+    "retries": 0,
+    "tamper_flag": false,
+    "service_limit": 50000,
+    "service_fee": 750
+  },
+  {
+    "request_id": "W-205",
+    "repair_cost": 22000,
+    "warranty_active": true,
+    "days_since_failure": 9,
+    "product_type": "appliance",
+    "evidence": [
+      "id",
+      "service_form",
+      "purchase_invoice"
+    ],
+    "evidence_batches": [],
+    "retries": 0,
+    "tamper_flag": true,
+    "service_limit": 50000,
+    "service_fee": 750
+  },
+  {
+    "request_id": "W-206",
+    "repair_cost": 110000,
+    "warranty_active": true,
+    "days_since_failure": 10,
+    "product_type": "laptop",
+    "evidence": [
+      "id",
+      "service_form",
+      "technician_report",
+      "inspection_report"
+    ],
+    "evidence_batches": [],
+    "retries": 0,
+    "tamper_flag": false,
+    "service_limit": 50000,
+    "service_fee": 750
+  }
+]

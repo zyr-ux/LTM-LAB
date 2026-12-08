@@ -34,7 +34,7 @@ def run_graph(workflow, state, label):
 # Only imports and function definitions are loaded, never scratch/demo cells.
 # Load afresh for every test; syntax errors in another cell do not block valid cells.
 def candidate(name):
-    path = Path(os.environ.get("LANGGRAPH_NOTEBOOK", os.environ.get("RAG_NOTEBOOK", str(Path(__file__).with_name("solution.ipynb")))))
+    path = Path(os.environ.get("LANGGRAPH_NOTEBOOK", os.environ.get("RAG_NOTEBOOK", str(Path(__file__).with_name("solution_with_code.ipynb")))))
     notebook = nbformat.read(path, as_version=4)
     ns = {"__name__": "candidate"}
     definitions = []

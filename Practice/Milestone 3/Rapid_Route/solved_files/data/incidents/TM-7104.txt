@@ -1,0 +1,3 @@
+Transport incident TM-7104. Vehicle KA03GH7733 broke down during the trip
+on 2026-12-08. The mechanic submitted a repair estimate of INR 18,000.
+Please evaluate the request against the insurance record.

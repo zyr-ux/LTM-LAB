@@ -1,0 +1,3 @@
+Transport incident TM-7107. On 2026-12-08, the fuel statement for vehicle
+GJ01NP6600 shows 10 litres more fuel consumed than was approved. Review this
+fuel variance with the trip record.

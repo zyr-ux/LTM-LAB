@@ -62,16 +62,11 @@ def check_breakdown(state: ClaimState) -> dict:
         else:
             dec="approved"
         
-    
     except:
         return {'transport_record':record, 'decision': dec, 'reason': ""}
         
-
-
     return {'transport_record':record, 'decision': dec, 'reason': ""}
     
-
-
 
 def check_fuel_variance(state: ClaimState) -> dict:
     "Given In Question"
@@ -93,7 +88,6 @@ def check_fuel_variance(state: ClaimState) -> dict:
         dec="approved"
     return {'transport_record':record, 'decision': dec, 'reason': ""}
         
-
 
 def write_reply(state: ClaimState) -> dict:
     """Prewritten: Gemini call 2 after deterministic validation."""

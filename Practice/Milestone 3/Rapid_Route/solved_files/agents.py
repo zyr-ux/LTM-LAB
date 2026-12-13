@@ -66,11 +66,12 @@ def analyze_incident(incident_text: str) -> IncidentAnalysis:
 
 
 def generate_coordinator_reply(incident_text: str,incident_analysis: IncidentAnalysis,decision: str,reason: str,) -> str:
+    llm = _get_llm()
     prompt=REPLY_PROMPT.format(
         incident_text=incident_text,
         incident_analysis= incident_analysis.model_dump_json(),
         decision=decision,
         reason=reason,
     )
-    res=_get_llm().invoke(prompt)
+    res= llm.invoke(prompt)
     return (res.content)

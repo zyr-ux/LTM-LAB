@@ -34,6 +34,11 @@ Python reason: {reason}
 Respond with a concise coordinator-ready message.
 """
 
+def _get_llm() -> ChatGoogleGenerativeAI:
+    load_dotenv()
+    if not os.getenv("GOOGLE_API_KEY"):
+        raise RuntimeError("Missing GOOGLE_API_KEY. Run python setup.py first.")
+    return ChatGoogleGenerativeAI(model=MODEL_NAME, temperature=0)
 
 class IncidentAnalysis(BaseModel):
     vehicle_number: str = Field(description="Vehicle registration from report")
@@ -42,14 +47,6 @@ class IncidentAnalysis(BaseModel):
     incident_date: str | None = Field(default=None, description="YYYY-MM-DD or null")
     issue_summary: str = Field(description="Concise incident summary")
 
-
-def _get_llm() -> ChatGoogleGenerativeAI:
-    load_dotenv()
-    if not os.getenv("GOOGLE_API_KEY"):
-        raise RuntimeError("Missing GOOGLE_API_KEY. Run python setup.py first.")
-    return ChatGoogleGenerativeAI(model=MODEL_NAME, temperature=0)
-
-
 def analyze_incident(incident_text: str) -> IncidentAnalysis:
     """One Gemini call: classify and extract one Pydantic incident object."""
     llm = _get_llm()
@@ -57,12 +54,7 @@ def analyze_incident(incident_text: str) -> IncidentAnalysis:
     return structured.invoke(ANALYSIS_PROMPT.format(incident_text=incident_text))
 
 
-def generate_coordinator_reply(
-    incident_text: str,
-    incident_analysis: IncidentAnalysis,
-    decision: str,
-    reason: str,
-) -> str:
+def generate_coordinator_reply(incident_text: str, incident_analysis: IncidentAnalysis, decision: str, reason: str) -> str:
     """One Gemini call: write the reply; Python's decision is authoritative."""
     prompt = REPLY_PROMPT.format(
         incident_text=incident_text,

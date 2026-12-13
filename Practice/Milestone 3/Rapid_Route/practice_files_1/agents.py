@@ -59,11 +59,6 @@ def analyze_incident(incident_text: str) -> IncidentAnalysis:
     ...
 
 
-def generate_coordinator_reply(
-    incident_text: str,
-    incident_analysis: IncidentAnalysis,
-    decision: str,
-    reason: str,
-) -> str:
+def generate_coordinator_reply(incident_text: str, incident_analysis: IncidentAnalysis, decision: str, reason: str) -> str:
     """TODO: Make the second Gemini call and return the response text."""
     ...

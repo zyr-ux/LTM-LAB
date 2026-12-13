@@ -20,18 +20,25 @@ def route_by_type(state: ClaimState) -> str:
 def build_workflow():
     """Compile START → Gemini extraction → selected validator → Gemini reply → END."""
     workflow = StateGraph(ClaimState)
+
     workflow.add_node("triage_and_extract", triage_and_extract)
     workflow.add_node("check_late_arrival", check_late_arrival)
     workflow.add_node("check_breakdown", check_breakdown)
     workflow.add_node("check_fuel_variance", check_fuel_variance)
     workflow.add_node("write_reply", write_reply)
     workflow.add_edge(START, "triage_and_extract")
-    workflow.add_conditional_edges(
-        "triage_and_extract", route_by_type,
-        {name: name for name in (
-            "check_late_arrival", "check_breakdown", "check_fuel_variance")},
-    )
-    for name in ("check_late_arrival", "check_breakdown", "check_fuel_variance"):
+    
+    branch_nodes = ("check_late_arrival", "check_breakdown", "check_fuel_variance")
+    branch_map = {}
+    
+    for name in branch_nodes:
+        branch_map[name] = name
+    
+    workflow.add_conditional_edges("triage_and_extract", route_by_type, branch_map)
+    
+    for name in branch_nodes:
         workflow.add_edge(name, "write_reply")
+    
     workflow.add_edge("write_reply", END)
+    
     return workflow.compile()

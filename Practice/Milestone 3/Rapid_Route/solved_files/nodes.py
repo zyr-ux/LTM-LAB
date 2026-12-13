@@ -5,11 +5,6 @@ from state import ClaimState
 from tools import lookup_transport_record
 
 
-def triage_and_extract(state: ClaimState) -> dict:
-    """One Gemini structured extraction call."""
-    return {"incident_analysis": analyze_incident(state["incident_text"])}
-
-
 def _result(record: dict, decision: str, reason: str) -> dict:
     return {"transport_record": record, "decision": decision, "reason": reason}
 
@@ -17,6 +12,11 @@ def _result(record: dict, decision: str, reason: str) -> dict:
 def _record(state: ClaimState) -> dict:
     vehicle = state["incident_analysis"].vehicle_number
     return lookup_transport_record.invoke({"vehicle_number": vehicle})
+
+
+def triage_and_extract(state: ClaimState) -> dict:
+    """One Gemini structured extraction call."""
+    return {"incident_analysis": analyze_incident(state["incident_text"])}
 
 
 def check_late_arrival(state: ClaimState) -> dict:

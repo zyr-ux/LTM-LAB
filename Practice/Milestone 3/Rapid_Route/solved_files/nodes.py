@@ -24,15 +24,18 @@ def check_late_arrival(state: ClaimState) -> dict:
 
         if abs(claim_value - delay_minutes) > 15:
             dec="needs_review"
+            reason="Delay mismatch > 15 min"
         elif delay_minutes<=30:
             dec="rejected"
+            reason="Delay <= 30 min"
         else:
             dec="approved"
+            reason="Delay > 30 min"
     
     except:
-        return {'transport_record':record, 'decision': "needs_review", 'reason': ""}
+        return {'transport_record':record, 'decision': "needs_review", 'reason': "Invalid arrival timestamp"}
                 
-    return {'transport_record':record, 'decision': dec, 'reason': ""}
+    return {'transport_record':record, 'decision': dec, 'reason': reason}
         
 
 def check_breakdown(state: ClaimState) -> dict:
@@ -46,10 +49,10 @@ def check_breakdown(state: ClaimState) -> dict:
     dec="needs_review"
 
     if not record or not incident_date or not record["insurance_valid_until"]:
-        return {'transport_record':record, 'decision': dec, 'reason': ""}
+        return {'transport_record':record, 'decision': dec, 'reason': "Missing record or dates"}
 
     if not record["trip_status"] or record["trip_status"] != "breakdown":
-        return {'transport_record':record, 'decision': "rejected", 'reason': ""}
+        return {'transport_record':record, 'decision': "rejected", 'reason': "Not a breakdown"}
 
     try:
         incident_day=date.fromisoformat(str(incident_date))
@@ -57,15 +60,18 @@ def check_breakdown(state: ClaimState) -> dict:
 
         if valid_until < incident_day:
             dec=dec
+            reason="Insurance expired"
         elif claim_value>25000:
             dec=dec
+            reason="Claim > 25000"
         else:
             dec="approved"
+            reason="Valid breakdown claim"
         
     except:
-        return {'transport_record':record, 'decision': dec, 'reason': ""}
+        return {'transport_record':record, 'decision': dec, 'reason': "Invalid date"}
         
-    return {'transport_record':record, 'decision': dec, 'reason': ""}
+    return {'transport_record':record, 'decision': dec, 'reason': reason}
     
 
 def check_fuel_variance(state: ClaimState) -> dict:
@@ -77,16 +83,18 @@ def check_fuel_variance(state: ClaimState) -> dict:
     record = lookup_transport_record.invoke({"vehicle_number": vehicle_number})
     dec="needs_review"
 
-    if not record or not record["actual_fuel_litres"] or not record["approved_fuel_litres"]:
-        return {'transport_record':record, 'decision': dec, 'reason': ""}
+    if not record or record["actual_fuel_litres"] is None or record["approved_fuel_litres"] is None:
+        return {'transport_record':record, 'decision': dec, 'reason': "Missing fuel data"}
 
     excess_litres = record["actual_fuel_litres"] - record["approved_fuel_litres"]
 
     if excess_litres<=5:
         dec="rejected"
+        reason="Excess <= 5L"
     else:
         dec="approved"
-    return {'transport_record':record, 'decision': dec, 'reason': ""}
+        reason="Excess > 5L"
+    return {'transport_record':record, 'decision': dec, 'reason': reason}
         
 
 def write_reply(state: ClaimState) -> dict:

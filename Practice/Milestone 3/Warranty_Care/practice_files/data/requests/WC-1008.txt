@@ -1,0 +1,1 @@
+WarrantyCare request WC-1008. Event date not reported. warranty_id: AC-999. The customer requests review of a repair invoice for INR 4500. Please assess this repair request.

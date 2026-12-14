@@ -1,0 +1,9 @@
+record_id,warranty_id,revision_date,active,valid_from,valid_until,recorded_cost,deductible,stock_units,replacement_limit,visit_count,fee_per_visit,service_status
+R-OLD,AC-101,2026-10-01,false,2026-01-01,2026-12-31,4500,500,2,8000,2,600,completed
+R-NEW,AC-101,2026-12-01,true,2026-01-01,2026-12-31,4500,500,2,8000,2,600,completed
+R-BAD,AC-101,invalid,false,2026-01-01,2026-12-31,4500,500,2,8000,2,600,completed
+R-102,AC-102,2026-12-01,false,2026-01-01,2026-12-31,4500,500,2,8000,2,600,completed
+R-103,AC-103,2026-12-01,true,2026-01-01,2026-11-30,4500,500,2,8000,2,600,completed
+R-104,AC-104,2026-12-01,true,2026-01-01,2026-12-31,,500,2,8000,2,600,completed
+R-105,AC-105,2026-12-01,true,2026-01-01,2026-12-31,4500,500,2,8000,2,600,pending
+R-EARLY,AC-101,2026-11-01,false,2026-01-01,2026-12-31,4500,500,2,8000,2,600,completed

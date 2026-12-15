@@ -28,7 +28,7 @@ def build_workflow():
 
     workflow.add_node("triage_and_extract",triage_and_extract)
     workflow.add_node("check_late_arrival",check_late_arrival)
-    workflow.add_node("check_breakdown",check_breakdown,)
+    workflow.add_node("check_breakdown",check_breakdown)
     workflow.add_node("check_fuel_variance",check_fuel_variance)
     workflow.add_node("write_reply", write_reply)
 

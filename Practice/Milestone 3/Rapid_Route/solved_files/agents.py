@@ -74,4 +74,4 @@ def generate_coordinator_reply(incident_text: str,incident_analysis: IncidentAna
         reason=reason,
     )
     res= llm.invoke(prompt)
-    return (res.content)
+    return str(res.content)

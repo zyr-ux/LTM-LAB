@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import pytest
 
-ROOT = Path(os.getenv("RAPIDROUTE_TARGET", str(Path(__file__).resolve().parent / "solved_files")))
+ROOT = Path(os.getenv("RAPIDROUTE_TARGET", str(Path(__file__).resolve().parent / "practice_files_1")))
 sys.path.insert(0, str(ROOT))
 
 

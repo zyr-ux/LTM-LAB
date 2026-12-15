@@ -59,10 +59,8 @@ def check_breakdown(state: ClaimState) -> dict:
         valid_until =date.fromisoformat(str(record["insurance_valid_until"]))
 
         if valid_until < incident_day:
-            dec=dec
             reason="Insurance expired"
         elif claim_value>25000:
-            dec=dec
             reason="Claim > 25000"
         else:
             dec="approved"

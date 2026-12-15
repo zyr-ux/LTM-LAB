@@ -19,12 +19,10 @@ def lookup_transport_record(vehicle_number: str) -> dict:
     matching=df[df["vehicle_number"]==vehicle_number.strip().upper()]
 
     matching["date"] = pd.to_datetime(matching["scheduled_arrival"], errors="coerce")
-    matching = matching.dropna(subset=["date"])
     if matching.empty:
         return {}
 
-    matching = matching.sort_values("date").iloc[-1].copy()
-    matching = matching.drop("date")
+    matching = matching.sort_values("date").iloc[-1]
 
     for field in NUMERIC_FIELDS:
         matching[field]  = pd.to_numeric(matching[field], errors="coerce").astype("float")

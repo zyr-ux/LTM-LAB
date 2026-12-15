@@ -17,8 +17,8 @@ MODEL_NAME = "gemini-3.5-flash-lite"
 # Claim units/date policy are supplied; keep {incident_text} unchanged.
 ANALYSIS_PROMPT = """
 You analyse incident reports for RapidRoute Logistics.
-Classify the report into: "FILL_IN_THE_THREE_SUPPORTED_INCIDENT_TYPES".
-Extract these fields: "FILL_IN_ALL_FIVE_REQUIRED_FIELDS".
+Classify the report into: "late_arrival,breakdown,fuel_variance".
+Extract these fields: "vehicle_number,incident_type,claim_value,incident_date,issue_summary".
 Interpret claim_value as: "delay minutes for late_arrival; repair amount in INR for breakdown; claimed excess fuel in litres for fuel_variance".
 Incident date format: "use YYYY-MM-DD when reported, otherwise null (including for breakdown); never invent a date".
 Do not invent vehicle registrations, amounts, or incident dates.
@@ -49,7 +49,7 @@ class IncidentAnalysis(BaseModel):
     claim_value : float
     incident_date : str
     issue_summary : str
-    ...
+    
 
 
 def _get_llm() -> ChatGoogleGenerativeAI:
@@ -62,15 +62,19 @@ def _get_llm() -> ChatGoogleGenerativeAI:
 def analyze_incident(incident_text: str) -> IncidentAnalysis:
     """TODO: Make one structured Gemini call and return IncidentAnalysis."""
     llm = _get_llm()
-    structure  = llm.with_structured_output(IncidentAnalysis,method='json_schema')
-
+    structure = llm.with_structured_output(IncidentAnalysis,method='json_schema')
     return structure.invoke(ANALYSIS_PROMPT.format(incident_text=incident_text))
+    pass
 
 
 def generate_coordinator_reply(incident_text: str, incident_analysis: IncidentAnalysis, decision: str, reason: str) -> str:
     """TODO: Make the second Gemini call and return the response text."""
     llm = _get_llm()
-    prompt = REPLY_PROMPT.format(incident_text,incident_analysis.model_dump_json(),decision,reason)
+    prompt = REPLY_PROMPT.format(incident_text=incident_text,
+                            incident_analysis=incident_analysis.model_dump_json(),
+                            decision=decision,
+                            reason=reason)
     res = llm.invoke(prompt)
-    return res.content
+    return str(res.content)
+    pass
 
